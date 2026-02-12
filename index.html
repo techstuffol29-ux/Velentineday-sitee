@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Valentine ❤️</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. RESET & CORE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden; /* Prevent scrolling */
+            height: 100vh;
+            width: 100vw;
+            color: #fff;
+            position: relative;
+        }
+
+        /* --- 2. ANIMATED LIQUID BACKGROUND --- */
+        .bg-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #e0c3fc, #cfd9df, #ffdde1);
+            background-size: 400% 400%;
+            animation: liquidGradient 12s ease infinite;
+        }
+
+        @keyframes liquidGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- 3. PARTICLES (HEARTS & STARS) --- */
+        .particles-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.5rem;
+            animation: floatUp var(--duration) linear infinite;
+            bottom: -50px;
+            left: var(--left);
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        @keyframes floatUp {
+            to { transform: translateY(-110vh) rotate(360deg); }
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            opacity: 0;
+            box-shadow: 0 0 10px #fff;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* --- 4. GLASSMORPHISM UI --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.3);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 2rem;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            display: none; /* Hidden by default */
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+        }
+
+        .glass-card.active {
+            display: block;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* --- 5. TYPOGRAPHY & ELEMENTS --- */
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 0 2px 10px rgba(255, 20, 147, 0.3);
+            margin-bottom: 1rem;
+        }
+        
+        h1 { font-size: 2.8rem; }
+        h2 { font-size: 2.2rem; }
+        p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 1.5rem; font-weight: 500; }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid white;
+            padding: 12px 35px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background: white;
+            color: #ff6b81;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+        }
+
+        /* --- 6. LOADER --- */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #111;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+        
+        .heart-beat {
+            font-size: 4rem;
+            color: #ff4d6d;
+            animation: beat 1.2s infinite;
+            filter: drop-shadow(0 0 20px #ff0055);
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* --- 7. PHOTO SLIDESHOW (STEP 3) --- */
+        .photo-wrapper {
+            width: 100%;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 20px;
+            border: 4px solid rgba(255,255,255,0.7);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .slide-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0; left: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        .slide-img.active { opacity: 1; }
+
+        /* --- 8. THE QUESTION (STEP 5) --- */
+        .btn-group {
+            position: relative;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        #btn-no {
+            position: absolute; /* Allows movement */
+            background: rgba(255, 0, 0, 0.3);
+            border: 1px solid rgba(255, 0, 0, 0.5);
+            transition: top 0.2s, left 0.2s; /* Fast movement */
+        }
+
+        /* --- 9. FINAL STEP --- */
+        .final-photo {
+            width: 80%;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin-bottom: 20px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+            animation: pulseGlow 3s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 105, 180, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 105, 180, 0.9); }
+        }
+
+        /* --- 10. WATERMARK --- */
+        .watermark {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 700;
+            z-index: 1000;
+            text-shadow: 0 0 5px #ff0055;
+            animation: glowText 2s infinite alternate;
+        }
+
+        @keyframes glowText {
+            from { text-shadow: 0 0 5px #fff; }
+            to { text-shadow: 0 0 15px #ff4d6d, 0 0 25px #ff4d6d; }
+        }
+
+        /* Typing effect cursor */
+        .typewriter::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO (Hidden) -->
+    <audio id="bg-music" loop>
+        <source src="https://files.catbox.moe/yjlij9.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- BACKGROUNDS -->
+    <div class="bg-container"></div>
+    <div class="particles-container" id="particles"></div>
+
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="heart-beat">❤️</div>
+        <p style="margin-top: 20px; letter-spacing: 2px;">LOADING LOVE...</p>
+    </div>
+
+    <!-- WATERMARK -->
+    <div class="watermark">Made By ~ PARTHCODESS ✨</div>
+
+    <!-- STEP 1: INTRO -->
+    <div class="glass-card active" id="step1">
+        <h1>A Story of Love Begins...</h1>
+        <p>I have something special to tell you.<br>But first, let's set the mood.</p>
+        <button class="btn" onclick="nextStep(2)">Start The Magic ✨</button>
+    </div>
+
+    <!-- STEP 2: CINEMATIC TEXT -->
+    <div class="glass-card" id="step2">
+        <h2 id="typing-text" class="typewriter"></h2>
+        <br><br>
+        <button class="btn" id="btn-s2" style="opacity:0; transition: opacity 1s;" onclick="nextStep(3)">Continue ❤️</button>
+    </div>
+
+    <!-- STEP 3: MEMORY LANE (Slideshow) -->
+    <div class="glass-card" id="step3">
+        <h2>Our Beautiful Memories</h2>
+        <div class="photo-wrapper">
+            <!-- 4 Hosted Images -->
+            <img src="https://i.postimg.cc/Qx66PVYq/dc3802d9967c89b77dba4abdb0440e36.jpg" class="slide-img active">
+            <img src="https://i.postimg.cc/zXf7n8DJ/8d66ea870ba909a8b1b9e3ab36705628.jpg" class="slide-img">
+            <img src="https://i.postimg.cc/j23z8nx3/13115bef1d45cda19064b350f8ca41ef.jpg" class="slide-img">
+            <img src="https://i.postimg.cc/ydVcsyWM/46604cd411e6884cc9d1afbff6c95440.jpg" class="slide-img">
+        </div>
+        <p>Every moment with you is a treasure.</p>
+        <button class="btn" onclick="nextStep(4)">See My Promise 🌟</button>
+    </div>
+
+    <!-- STEP 4: PROMISE -->
+    <div class="glass-card" id="step4">
+        <h2>Love Written in the Sky</h2>
+        <p>Like the stars above, my love for you is endless and eternal. <br><br>I promise to always be your safe place.</p>
+        <div style="font-size: 2rem; margin: 15px;">✨ 🌙 ✨</div>
+        <button class="btn" onclick="nextStep(5)">I Have a Question...</button>
+    </div>
+
+    <!-- STEP 5: THE QUESTION -->
+    <div class="glass-card" id="step5">
+        <h1>Will You Be My Valentine?</h1>
+        <p>Please say yes...</p>
+        <div class="btn-group">
+            <button class="btn" onclick="nextStep(6)" style="background: white; color: #ff4d6d;">YES! ❤️</button>
+            <button class="btn" id="btn-no">NO</button>
+        </div>
+    </div>
+
+    <!-- STEP 6: FINAL -->
+    <div class="glass-card" id="step6">
+        <img src="https://i.postimg.cc/rp0N7s6h/fe38e6fad9bff404fa9e72200920816c.jpg" class="final-photo">
+        <h1>Happy Valentine’s Day! ❤️</h1>
+        <p>You are my favorite person in the entire universe.</p>
+        <p style="font-size: 0.9rem; opacity: 0.8;">Forever & Always.</p>
+    </div>
+
+    <script>
+        /* --- JS LOGIC --- */
+
+        // 1. Loader & Init
+        window.addEventListener('load', () => {
+            createParticles();
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => { loader.style.display = 'none'; }, 1000);
+            }, 2000); // 2s loading time
+        });
+
+        // 2. Navigation
+        let currentSlide = 0;
+        let slideInterval;
+
+        function nextStep(stepNum) {
+            // Hide all active cards
+            document.querySelectorAll('.glass-card').forEach(c => {
+                c.classList.remove('active');
+                c.style.display = 'none'; // Ensure strict hiding
+            });
+            
+            // Show specific card
+            const nextCard = document.getElementById('step' + stepNum);
+            nextCard.style.display = 'block';
+            
+            // Small delay to allow CSS transition to catch 'display:block'
+            setTimeout(() => {
+                nextCard.classList.add('active');
+            }, 50);
+
+            // LOGIC FOR SPECIFIC STEPS
+            if (stepNum === 2) {
+                playMusic(); // Try to start music on first interaction
+                typeWriter("Some hearts are meant to meet... \nAnd create a story that lasts forever.", "typing-text");
+            }
+
+            if (stepNum === 3) {
+                startSlideshow();
+            }
+
+            if (stepNum === 4) {
+                createStars(); // Add stars for promise page
+            }
+        }
+
+        // 3. Audio Control
+        function playMusic() {
+            const audio = document.getElementById('bg-music');
+            audio.volume = 0.6;
+            audio.play().catch(e => console.log("Audio play blocked until interaction"));
+        }
+
+        // 4. Typewriter Effect
+        function typeWriter(text, elementId) {
+            const el = document.getElementById(elementId);
+            el.innerHTML = "";
+            let i = 0;
+            const speed = 70;
+            
+            function type() {
+                if (i < text.length) {
+                    el.innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    // Reveal button after typing
+                    document.getElementById('btn-s2').style.opacity = '1';
+                }
+            }
+            type();
+        }
+
+        // 5. Slideshow (Step 3)
+        function startSlideshow() {
+            const slides = document.querySelectorAll('.slide-img');
+            if (slideInterval) clearInterval(slideInterval);
+            
+            slideInterval = setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 3000);
+        }
+
+        // 6. The Runaway "NO" Button
+        const btnNo = document.getElementById('btn-no');
+        
+        function moveButton() {
+            // Get viewport dimensions
+            const card = document.getElementById('step5').getBoundingClientRect();
+            
+            // Calculate random positions relative to the card/screen
+            // Using Fixed positioning logic for the button inside the relative group is tricky,
+            // so we switch to fixed on first hover.
+            
+            btnNo.style.position = 'fixed';
+            
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            
+            btnNo.style.left = `${x}px`;
+            btnNo.style.top = `${y}px`;
+        }
+
+        btnNo.addEventListener('mouseenter', moveButton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevent clicking
+            moveButton();
+        });
+        btnNo.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // 7. Particle System (Hearts)
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const hearts = ['❤️', '💖', '✨', '🌸'];
+            
+            setInterval(() => {
+                const p = document.createElement('div');
+                p.classList.add('floating-heart');
+                p.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.setProperty('--duration', (Math.random() * 5 + 5) + 's');
+                p.style.setProperty('--left', Math.random() * 100 + '%');
+                p.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                
+                container.appendChild(p);
+                
+                setTimeout(() => p.remove(), 10000);
+            }, 400);
+        }
+
+        // 8. Star System (Promise Step)
+        function createStars() {
+            const container = document.getElementById('particles');
+            for(let i=0; i<30; i++) {
+                const s = document.createElement('div');
+                s.classList.add('star');
+                s.style.top = Math.random() * 100 + 'vh';
+                s.style.left = Math.random() * 100 + 'vw';
+                s.style.width = (Math.random() * 3) + 'px';
+                s.style.height = s.style.width;
+                s.style.setProperty('--duration', (Math.random() * 2 + 1) + 's');
+                container.appendChild(s);
+            }
+        }
+    </script>
+</body>
+</html>
